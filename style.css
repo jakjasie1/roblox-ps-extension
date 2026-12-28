@@ -1,0 +1,9 @@
+#psl-panel { margin: 12px 0 24px; }
+.psl-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.psl-input { flex: 1; min-width: 220px; padding: 6px 10px; border-radius: 8px; border: 1px solid #8886; background: transparent; color: inherit; }
+.psl-btn { padding: 5px 12px; border-radius: 8px; border: 1px solid #8886; background: transparent; color: inherit; cursor: pointer; }
+.psl-btn:disabled { opacity: .5; cursor: default; }
+.psl-primary { background: #335fff; border-color: #335fff; color: #fff; }
+.psl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; list-style: none; padding: 0; }
+.psl-card { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; border: 1px solid #8886; }
+.psl-muted { opacity: .7; font-size: 12px; min-height: 1em; }

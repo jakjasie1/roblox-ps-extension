@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Roblox Private Server Links",
+  "description": "Save, join, edit, import and export private server links. Derived from RoSeal (AGPL-3.0).",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.roblox.com/*", "https://apis.roblox.com/*", "https://users.roblox.com/*"],
+  "content_scripts": [
+    { "matches": ["https://www.roblox.com/*"], "js": ["launch.js"], "world": "MAIN" },
+    { "matches": ["https://www.roblox.com/*"], "js": ["content.js"], "css": ["style.css"], "run_at": "document_idle" }
+  ]
+}
