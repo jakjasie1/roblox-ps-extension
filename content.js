@@ -24,7 +24,7 @@
 
   // Old links carry ?privateServerLinkCode=, newer ones are /share?code=&type=Server
   function parse(text) {
-    const v1 = text.match(/\d{32}/)?.[0] ?? text.match(/\?privateserverlinkcode=([a-z0-9-]{32})/i)?.[1];
+    const v1 = text.match(/\d{32}/)?.[0] ?? text.match(/\?privateserverlinkcode=([\w-]{32})/i)?.[1];
     if (v1) return { linkCode: v1, linkCodeVariant: 1 };
     const v2 = text.match(/[a-f0-9]{32}/)?.[0];
     return v2 ? { linkCode: v2, linkCodeVariant: 2 } : null;
@@ -143,7 +143,7 @@
       const seen = new Set((await load()).map((s) => s.linkCode));
       const fresh = json.data.filter((s) => {
         const ok = typeof s?.name === "string" && s.name.length <= MAX_NAME && typeof s.updated === "number" &&
-          /^[a-z0-9-]{32}$/i.test(s.linkCode) && !seen.has(s.linkCode);
+          /^[\w-]{32}$/.test(s.linkCode) && !seen.has(s.linkCode);
         if (ok) seen.add(s.linkCode);
         return ok;
       });
